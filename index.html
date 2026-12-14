@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Cuánto necesita tu familia para estar protegida? · Calculadora gratuita</title>
+<meta name="claude:search" content="Landing page en español de una asesora de seguros para mujeres y sus familias. Incluye una calculadora gratuita y confidencial que estima la cobertura de seguro de vida necesaria para proteger los ingresos de los dependientes. Estilo cálido y sereno, tonos crema y verde. Similar a una página de captación de un recurso gratuito.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --card:#ffffff; --ink:#333132; --muted:#6a6465; --brand:#7f1d2a; --brand-ink:#ffffff;
+  --accent:#8cc63f; --accent-ink:#2a2a2a; --soft:#f8f1f1; --line:#eadcdc; --result:#7f1d2a; --result-ink:#ffffff;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1214; --card:#251a1d; --ink:#f4ecec; --muted:#bba9ab; --brand:#e0909b; --brand-ink:#1a1214;
+    --accent:#9bd44c; --accent-ink:#1a1214; --soft:#2b1f22; --line:#3f2e32; --result:#5e1a25; --result-ink:#f4ecec; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1214; --card:#251a1d; --ink:#f4ecec; --muted:#bba9ab; --brand:#e0909b; --brand-ink:#1a1214;
+  --accent:#9bd44c; --accent-ink:#1a1214; --soft:#2b1f22; --line:#3f2e32; --result:#5e1a25; --result-ink:#f4ecec; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;font-size:16px}
+h1,h2{font-family:Montserrat,system-ui,"Segoe UI",sans-serif;color:var(--brand);line-height:1.1;margin:0 0 .6em}
+h1{font-weight:900;text-transform:uppercase;font-size:clamp(2rem,8vw,3.2rem);letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-weight:800;font-size:clamp(1.4rem,4.5vw,1.9rem)}
+p{margin:0 0 1em}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+.hero{padding-top:56px;text-align:center;position:relative}
+.shield{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(340px,80%);opacity:.12;z-index:0;pointer-events:none}
+.hero>*:not(.shield){position:relative;z-index:1}
+.eyebrow{display:inline-block;background:var(--soft);color:var(--brand);font-weight:600;font-size:.82rem;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.lead{font-size:1.05rem;color:var(--muted);max-width:540px;margin:0 auto 1.4em}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font:800 1rem Montserrat,sans-serif;padding:14px 30px;border-radius:999px;border:0;cursor:pointer;text-decoration:none}
+.btn:hover{opacity:.92}
+.btn.dark{background:var(--brand);color:var(--brand-ink)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:22px;color:var(--muted);font-size:.88rem}
+.story{background:var(--soft);border-radius:20px;padding:28px;border-left:6px solid var(--accent)}
+.story blockquote{margin:1em 0 0;font-weight:800;font-size:1.15rem;color:var(--brand);line-height:1.35}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 6px 24px rgba(127,29,42,.07)}
+label{display:block;font-weight:800;margin:18px 0 4px}
+.hint{display:block;font-size:.85rem;color:var(--muted);font-weight:400;margin-bottom:6px}
+.field{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px}
+.field:focus-within{border-color:var(--brand)}
+.field span{color:var(--muted);margin-right:6px}
+.field input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:500 1.05rem Montserrat,sans-serif;padding:13px 0;outline:none}
+.card .btn{width:100%;margin-top:24px}
+#result{display:none;margin-top:24px;background:var(--result);color:var(--result-ink);border-radius:16px;padding:24px}
+#result.show{display:block}
+#result .big{font-weight:900;font-size:2.3rem;line-height:1.1;margin:4px 0 14px;color:var(--accent)}
+#result dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:.92rem;opacity:.95}
+#result dt{margin:0} #result dd{margin:0;text-align:right;font-weight:600}
+#msg{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25)}
+.cta{text-align:center}
+.small{font-size:.8rem;color:var(--muted)}
+.steps{display:grid;gap:14px}
+.steps div{display:flex;gap:14px;align-items:flex-start}
+.steps b{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:900}
+.steps p{margin:0}
+footer{padding:32px 0 48px;text-align:center}
+</style>
+</head>
+<body>
+<header class="wrap hero">
+  <svg class="shield" viewBox="0 0 100 120" aria-hidden="true"><path d="M50 6 12 20v34c0 29 17 49 38 60 21-11 38-31 38-60V20z" fill="none" stroke="#8cc63f" stroke-width="5" stroke-linejoin="round"/><path d="m32 60 14 14 24-28" fill="none" stroke="#8cc63f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="eyebrow">🕊️ Recurso gratuito y confidencial</span>
+  <h1>¿Cuánto necesita tu familia para estar <em>protegida</em> si tú faltaras?</h1>
+  <p class="lead">Una calculadora sencilla para saber si existe una brecha de ingresos para tus hijos o dependientes. Sin dejar tus datos.</p>
+  <a class="btn" href="#calculadora">Calcular ahora →</a>
+  <div class="trust"><span>✓ Toma 2 minutos</span><span>✓ No pide contacto</span><span>✓ 100 % gratis</span></div>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="story">
+      <h2>Por qué creé esta herramienta</h2>
+      <p>En 2012 mi vida cambió en segundos. Aprendí de golpe que no avisa, y que lo que dejas resuelto hoy es lo que sostiene a los tuyos mañana.</p>
+      <p>Desde entonces me dedico a los seguros, y llevo más de 10 años ayudando a mujeres y a sus familias a tomar decisiones con calma, no por presión de dinero.</p>
+      <blockquote>Un seguro es un escudo, pero también un lugar donde descansar cuando llega un momento duro.</blockquote>
+    </div>
+  </section>
+
+  <section id="calculadora">
+    <h2>Calcula tu cobertura recomendada</h2>
+    <p class="small">Todos los valores en dólares americanos (US$). Lo que escribas se queda en tu dispositivo.</p>
+    <div class="card">
+      <label for="ingreso">Ingreso mensual que quieres garantizar<span class="hint">Lo que tus dependientes necesitarían cada mes si tú faltaras</span></label>
+      <div class="field"><span>US$</span><input id="ingreso" type="text" inputmode="decimal" placeholder="1.500"></div>
+
+      <label for="anios">Años que quieres garantizar ese ingreso<span class="hint">Por ejemplo, hasta que tus hijos terminen sus estudios</span></label>
+      <div class="field"><input id="anios" type="text" inputmode="numeric" placeholder="15"></div>
+
+      <label for="deudas">Deudas sin cobertura<span class="hint">Hipoteca, préstamos u otras deudas que no tienen seguro de desgravamen</span></label>
+      <div class="field"><span>US$</span><input id="deudas" type="text" inputmode="decimal" placeholder="0"></div>
+
+      <label for="activos">Activos que se podrían liquidar<span class="hint">Ahorros e inversiones que se puedan usar sin afectar el bienestar de tu familia</span></label>
+      <div class="field"><span>US$</span><input id="activos" type="text" inputmode="decimal" placeholder="0"></div>
+
+      <label for="seguros">Seguros de vida vigentes<span class="hint">Suma asegurada total de las pólizas de vida que ya tienes</span></label>
+      <div class="field"><span>US$</span><input id="seguros" type="text" inputmode="decimal" placeholder="0"></div>
+
+      <button class="btn" id="calc" type="button">Calcular cobertura recomendada</button>
+
+      <div id="result" aria-live="polite">
+        <div>Cobertura recomendada</div>
+        <div class="big" id="total">US$ 0</div>
+        <dl>
+          <dt>Ingresos a reemplazar (anualizado)</dt><dd id="r1">US$ 0</dd>
+          <dt>+ Deudas sin cobertura</dt><dd id="r2">US$ 0</dd>
+          <dt>− Activos liquidables</dt><dd id="r3">US$ 0</dd>
+          <dt>− Seguros vigentes</dt><dd id="r4">US$ 0</dd>
+        </dl>
+        <div id="msg"></div>
+        <p style="margin:16px 0 0"><a class="btn dark" style="text-align:center" id="ig1" href="#" target="_blank" rel="noopener">Revisemos tu resultado juntas</a></p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px">Este cálculo es una estimación orientativa y no constituye una oferta ni una recomendación de producto. No considera inflación ni impuestos. Cada familia es distinta, por eso conviene revisarlo con una asesora.</p>
+  </section>
+
+  <section>
+    <h2>¿Y después del resultado?</h2>
+    <div class="steps">
+      <div><b>1</b><p>Me escribes por Instagram con tu número. Es una conversación, sin compromiso.</p></div>
+      <div><b>2</b><p>Revisamos juntas qué pilares te faltan: salud, vida y hogar, según tu presupuesto.</p></div>
+      <div><b>3</b><p>Decides con calma. Hay opciones para distintos presupuestos.</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Todo cambió en segundos. Hoy protejo familias.</h2>
+    <p class="lead">Asesora para mujeres y sus familias: salud, vida y hogar. Más de 10 años en seguros.</p>
+    <a class="btn" id="ig2" href="#" target="_blank" rel="noopener">👇 Escríbeme por Instagram</a>
+  </section>
+</main>
+
+<footer class="wrap small">🕊️ Información orientativa. Tus datos no se envían ni se guardan.</footer>
+
+<script>
+// Cambia este enlace por tu usuario de Instagram
+var IG_URL = "https://ig.me/m/TU_USUARIO";
+document.getElementById("ig1").href = IG_URL;
+document.getElementById("ig2").href = IG_URL;
+
+function num(id){
+  var v = document.getElementById(id).value.replace(/\s/g,"");
+  if(v.indexOf(",")>-1 && v.indexOf(".")>-1){ v = v.replace(/\./g,"").replace(",","."); }
+  else if(v.indexOf(",")>-1){ v = v.replace(",","."); }
+  else if((v.match(/\./g)||[]).length>1 || /\.\d{3}$/.test(v)){ v = v.replace(/\./g,""); }
+  var n = parseFloat(v);
+  return isNaN(n) || n < 0 ? 0 : n;
+}
+function usd(n){ return "US$ " + Math.round(n).toLocaleString("es-ES",{useGrouping:true}).replace(/\u00a0/g," "); }
+
+document.getElementById("calc").addEventListener("click", function(){
+  var anual = num("ingreso")*12*num("anios");
+  var deudas = num("deudas"), activos = num("activos"), seguros = num("seguros");
+  var raw = anual + deudas - activos - seguros;
+  var total = Math.max(0, raw);
+  document.getElementById("total").textContent = usd(total);
+  document.getElementById("r1").textContent = usd(anual);
+  document.getElementById("r2").textContent = usd(deudas);
+  document.getElementById("r3").textContent = usd(activos);
+  document.getElementById("r4").textContent = usd(seguros);
+  var msg = document.getElementById("msg");
+  if(anual === 0){
+    msg.textContent = "Completa el ingreso mensual y los años para ver tu resultado.";
+  } else if(total > 0){
+    msg.textContent = "Según tus datos, existe una brecha de protección. La buena noticia es que se puede cubrir de distintas formas. Escríbeme tu número y lo revisamos juntas.";
+  } else {
+    msg.textContent = "Según tus datos, tu familia parece estar cubierta. Aun así, vale la pena revisar que tus pólizas de salud y hogar estén al día.";
+  }
+  var r = document.getElementById("result");
+  r.classList.add("show");
+  r.scrollIntoView({behavior:"smooth", block:"nearest"});
+});
+</script>
+</body>
+</html>
